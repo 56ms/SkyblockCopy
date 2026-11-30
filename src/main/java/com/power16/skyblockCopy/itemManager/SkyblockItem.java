@@ -16,10 +16,13 @@ public abstract class SkyblockItem {
 
     public static final NamespacedKey ID_KEY = NamespacedKey.fromString("skyblockcopy:item_id");
 
+    public static final NamespacedKey ENCHANT_START_KEY = NamespacedKey.fromString("skyblockcopy:enchant_lore_start");
+
     protected abstract String itemID();
     protected abstract String displayName();      // e.g. "Aspect of the End"
     protected abstract Material baseItem();
-    protected abstract String[] lore();
+    protected abstract String beforeLore();
+    protected abstract String afterLore();
     protected abstract Rarity rarity();
     protected abstract String displayItemType();  // e.g. "SWORD"
     protected Ability[] abilities() { return new Ability[]{}; }
@@ -41,8 +44,12 @@ public abstract class SkyblockItem {
         return displayItemType();
     }
 
-    public String[] getLore() {
-        return lore();
+    public String getBeforeLore() {
+        return beforeLore();
+    }
+
+    public String getAfterLore() {
+        return afterLore();
     }
 
     public Ability[] getAbilities() {
@@ -62,13 +69,9 @@ public abstract class SkyblockItem {
 
         List<String> lines = new ArrayList<>();
 
-        String[] lore = lore();
-        if (lore != null && lore.length > 0) {
-            for (String line : lore) {
-                lines.add(ChatColor.translateAlternateColorCodes('&', line));
-            }
-            lines.add("");
-        }
+        addLore(lines, beforeLore());
+        int enchantStart = lines.size();
+        addLore(lines, afterLore());
 
         Ability[] abilities = abilities();
         if (abilities != null && abilities.length > 0) {
@@ -93,6 +96,7 @@ public abstract class SkyblockItem {
         meta.setUnbreakable(true);
 
         meta.getPersistentDataContainer().set(ID_KEY, PersistentDataType.STRING, itemID());
+        meta.getPersistentDataContainer().set(ENCHANT_START_KEY, PersistentDataType.INTEGER, enchantStart);
 
         stack.setItemMeta(meta);
 
@@ -106,5 +110,13 @@ public abstract class SkyblockItem {
         }
 
         return stack;
+    }
+
+    private void addLore(List<String> lines, String lore) {
+        if (lore == null || lore.isEmpty()) return;
+
+        String colored = ChatColor.translateAlternateColorCodes('&', lore);
+        lines.addAll(SkyblockCopy.getInstance().getSharedMethods().wrap(colored));
+        lines.add("");
     }
 }

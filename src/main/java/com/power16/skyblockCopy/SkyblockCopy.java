@@ -8,8 +8,10 @@ import com.power16.skyblockCopy.data.ProfileManager;
 import com.power16.skyblockCopy.itemManager.EnchantManager;
 import com.power16.skyblockCopy.itemManager.EnchantRegistry;
 import com.power16.skyblockCopy.itemManager.ItemRegistry;
+import com.power16.skyblockCopy.itemManager.enchantImpl.Flame;
 import com.power16.skyblockCopy.itemManager.enchantImpl.Telekinesis;
 import com.power16.skyblockCopy.itemManager.itemImpl.DefaultItem;
+import com.power16.skyblockCopy.itemManager.itemImpl.FlamingSword;
 import com.power16.skyblockCopy.listeners.AbilityListener;
 import com.power16.skyblockCopy.listeners.PlayerConnectionListener;
 import com.power16.skyblockCopy.utils.SharedConfig;
@@ -114,15 +116,18 @@ public final class SkyblockCopy extends JavaPlugin {
 
     public void registerItems() {
         ItemRegistry.register(new DefaultItem());
+        ItemRegistry.register(new FlamingSword());
     }
 
     public void registerEnchants() {
         EnchantRegistry.register(new Telekinesis());
+        EnchantRegistry.register(new Flame());
     }
 
     public void registerEnchantAbilities() {
 
         getServer().getPluginManager().registerEvents(new com.power16.skyblockCopy.itemManager.enchantAbilities.Telekinesis(), this);
+        getServer().getPluginManager().registerEvents(new com.power16.skyblockCopy.itemManager.enchantAbilities.Flame(), this);
     }
 
 }

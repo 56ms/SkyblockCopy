@@ -15,8 +15,13 @@
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/Rarity.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/SkyblockEnchant.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/SkyblockItem.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantAbilities/Flame.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantAbilities/Telekinesis.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantImpl/Flame.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantImpl/Telekinesis.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/itemImpl/DefaultItem.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/itemImpl/FlamingSword.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/itemImpl/MasterPickaxe.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/listeners/AbilityListener.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/listeners/ItemListMenuListener.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/listeners/PlayerConnectionListener.java

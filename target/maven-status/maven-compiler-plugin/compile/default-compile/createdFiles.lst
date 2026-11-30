@@ -1,5 +1,8 @@
 com/power16/skyblockCopy/listeners/PlayerConnectionListener.class
 com/power16/skyblockCopy/SkyblockCopy.class
+com/power16/skyblockCopy/itemManager/enchantAbilities/Telekinesis.class
+com/power16/skyblockCopy/itemManager/itemImpl/MasterPickaxe.class
+com/power16/skyblockCopy/itemManager/itemImpl/FlamingSword.class
 com/power16/skyblockCopy/itemManager/AbilityCost$Health.class
 com/power16/skyblockCopy/commands/EnchantCommand.class
 com/power16/skyblockCopy/itemManager/AbilityCost$Mana.class
@@ -22,9 +25,11 @@ com/power16/skyblockCopy/data/PlayerProfile.class
 com/power16/skyblockCopy/commands/GetItemCommand.class
 com/power16/skyblockCopy/commands/FirstItemCommand.class
 com/power16/skyblockCopy/itemManager/AppliedEnchant.class
+com/power16/skyblockCopy/itemManager/enchantAbilities/Flame.class
 com/power16/skyblockCopy/itemManager/SkyblockItem.class
 com/power16/skyblockCopy/commands/GamemodeCommand.class
 com/power16/skyblockCopy/itemManager/Ability.class
 com/power16/skyblockCopy/itemManager/SkyblockEnchant.class
+com/power16/skyblockCopy/itemManager/enchantImpl/Flame.class
 com/power16/skyblockCopy/itemManager/EnchantRegistry.class
 com/power16/skyblockCopy/itemManager/itemImpl/DefaultItem.class

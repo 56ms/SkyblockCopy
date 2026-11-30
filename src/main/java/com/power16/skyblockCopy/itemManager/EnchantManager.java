@@ -73,28 +73,31 @@ public class EnchantManager {
     private void updateLore(ItemMeta meta, Map<String, Integer> levels) {
         List<String> lore = meta.getLore() == null ? new ArrayList<>() : new ArrayList<>(meta.getLore());
 
+        int start = Math.min(lore.size(), meta.getPersistentDataContainer()
+                .getOrDefault(SkyblockItem.ENCHANT_START_KEY, PersistentDataType.INTEGER, 0));
+
         int oldLines = meta.getPersistentDataContainer()
                 .getOrDefault(loreLinesKey, PersistentDataType.INTEGER, 0);
-        lore.subList(0, Math.min(oldLines, lore.size())).clear();
+        lore.subList(start, Math.min(start + oldLines, lore.size())).clear();
 
         List<String> enchantLines = new ArrayList<>();
         levels.forEach((id, level) -> {
             SkyblockEnchant enchant = EnchantRegistry.get(id);
             if (enchant == null) return;
 
-            enchantLines.add(ChatColor.BLUE + enchant.getName() + " " + toRoman(level));
+            enchantLines.add(ChatColor.BLUE + enchant.getName() + " "
+                    + SkyblockCopy.getInstance().getSharedMethods().toRoman(level));
             for (String line : enchant.getDescription()) {
                 enchantLines.add(ChatColor.GRAY + line);
             }
         });
         if (!enchantLines.isEmpty()) enchantLines.add("");
 
-        lore.addAll(0, enchantLines);
+        lore.addAll(start, enchantLines);
         meta.setLore(lore);
         meta.getPersistentDataContainer()
                 .set(loreLinesKey, PersistentDataType.INTEGER, enchantLines.size());
     }
-
     private static String toRoman(int number) {
     return SkyblockCopy.getInstance().getSharedMethods().toRoman(number);
     }

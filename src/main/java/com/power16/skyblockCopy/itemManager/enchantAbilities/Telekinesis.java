@@ -16,7 +16,7 @@ public class Telekinesis implements Listener {
 
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {
-        if (!(hasEnchant(event.getPlayer().getActiveItem()))) return;
+        if (!(hasEnchant(event.getPlayer().getItemInHand()))) return;
 
         for (ItemStack item : event.getBlock().getDrops()) {
             event.getPlayer().getInventory().addItem(item);
@@ -30,7 +30,7 @@ public class Telekinesis implements Listener {
 
         Player player = (Player) event.getDamageSource().getCausingEntity();
 
-        if (!(event.getDamageSource().getCausingEntity() instanceof Player) || (!(hasEnchant(player.getActiveItem())))) return;
+        if (!(event.getDamageSource().getCausingEntity() instanceof Player) || (!(hasEnchant(player.getItemInHand())))) return;
 
         for (ItemStack item : event.getDrops()) {
             player.getInventory().addItem(item);

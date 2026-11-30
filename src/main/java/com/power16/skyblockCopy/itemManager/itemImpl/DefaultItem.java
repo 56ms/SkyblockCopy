@@ -25,8 +25,13 @@ public class DefaultItem extends SkyblockItem {
     }
 
     @Override
-    protected String[] lore() {
-        return new String[]{ChatColor.GRAY + "The very first item created!"};
+    protected String beforeLore() {
+        return ChatColor.GRAY + "The very first item created!";
+    }
+
+    @Override
+    protected String afterLore() {
+        return "";
     }
 
     @Override
