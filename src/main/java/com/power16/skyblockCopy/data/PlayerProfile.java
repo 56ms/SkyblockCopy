@@ -21,7 +21,6 @@ public class PlayerProfile {
         data.put(key.toLowerCase(), value);
     }
 
-    // Get raw object
     public Object getValue(String key) {
         return data.get(key.toLowerCase());
     }
