@@ -12,6 +12,11 @@ public class Telekinesis extends SkyblockEnchant {
     }
 
     @Override
+    protected String enchantName() {
+        return "Telekinesis";
+    }
+
+    @Override
     protected String description() {
         return "Allows you to automatically pickup blocks when broken and mob drops when killed.";
     }

@@ -11,7 +11,6 @@ public interface AbilityCost {
     record Mana(int amount) implements AbilityCost {
         @Override
         public boolean canAfford(Player player) {
-            // Replace with your custom ManaManager check
             return true;
         }
 
@@ -29,7 +28,7 @@ public interface AbilityCost {
     record Health(double amount) implements AbilityCost {
         @Override
         public boolean canAfford(Player player) {
-            return player.getHealth() > amount; // > so it doesn't kill the player
+            return player.getHealth() > amount;
         }
 
         @Override

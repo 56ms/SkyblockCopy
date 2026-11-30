@@ -23,7 +23,7 @@ public abstract class SkyblockItem {
     protected abstract Rarity rarity();
     protected abstract String displayItemType();  // e.g. "SWORD"
     protected Ability[] abilities() { return new Ability[]{}; }
-    protected SkyblockEnchant[] enchants() { return new SkyblockEnchant[]{}; }
+    protected AppliedEnchant[] enchants() { return new AppliedEnchant[]{}; }
 
     public String getItemID() {
         return itemID();
@@ -45,12 +45,12 @@ public abstract class SkyblockItem {
         return lore();
     }
 
-    public SkyblockEnchant[] getEnchants() {
-        return enchants();
-    }
-
     public Ability[] getAbilities() {
         return abilities();
+    }
+
+    public AppliedEnchant[] getEnchants() {
+        return enchants();
     }
 
     public ItemStack createItemStack() {
@@ -95,6 +95,16 @@ public abstract class SkyblockItem {
         meta.getPersistentDataContainer().set(ID_KEY, PersistentDataType.STRING, itemID());
 
         stack.setItemMeta(meta);
+
+        AppliedEnchant[] enchants = enchants();
+        if (enchants != null) {
+            EnchantManager enchantManager = new EnchantManager();
+            for (AppliedEnchant applied : enchants) {
+                if (applied.enchant() == null) continue;
+                enchantManager.addEnchant(stack, applied.enchant(), applied.level());
+            }
+        }
+
         return stack;
     }
 }

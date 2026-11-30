@@ -42,7 +42,6 @@ public class AbilityListener implements Listener {
         for (Ability ability : item.getAbilities()) {
             if (ability.trigger() != trigger) continue;
 
-            // Costs
             if (ability.costs() != null) {
                 for (AbilityCost cost : ability.costs()) {
                     if (!cost.canAfford(player)) {

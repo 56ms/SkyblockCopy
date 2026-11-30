@@ -1,10 +1,14 @@
 package com.power16.skyblockCopy;
 
+import com.power16.skyblockCopy.commands.EnchantCommand;
 import com.power16.skyblockCopy.commands.FirstItemCommand;
 import com.power16.skyblockCopy.commands.GamemodeCommand;
 import com.power16.skyblockCopy.commands.GodCommand;
 import com.power16.skyblockCopy.data.ProfileManager;
+import com.power16.skyblockCopy.itemManager.EnchantManager;
+import com.power16.skyblockCopy.itemManager.EnchantRegistry;
 import com.power16.skyblockCopy.itemManager.ItemRegistry;
+import com.power16.skyblockCopy.itemManager.enchantImpl.Telekinesis;
 import com.power16.skyblockCopy.itemManager.itemImpl.DefaultItem;
 import com.power16.skyblockCopy.listeners.AbilityListener;
 import com.power16.skyblockCopy.listeners.PlayerConnectionListener;
@@ -20,12 +24,17 @@ public final class SkyblockCopy extends JavaPlugin {
     private ProfileManager profileManager;
     private SharedConfig sharedConfig;
     private SharedMethods sharedMethods;
+    private EnchantRegistry enchantRegistry;
+    private EnchantManager enchantManager;
 
     @Override
     public void onEnable() {
         instance = this;
         sharedConfig = new SharedConfig();
         sharedMethods = new SharedMethods();
+        enchantRegistry = new EnchantRegistry();
+        enchantManager = new EnchantManager();
+
 
         saveDefaultConfig();
 
@@ -38,13 +47,23 @@ public final class SkyblockCopy extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new PlayerConnectionListener(), this);
         getCommand("god").setExecutor(new GodCommand());
 
+
+        EnchantCommand enchantCommand = new EnchantCommand();
+        getCommand("sbenchant").setExecutor(enchantCommand);
+        getCommand("sbenchant").setTabCompleter(enchantCommand);
+
+
+        getCommand("getitem").setExecutor(new com.power16.skyblockCopy.commands.GetItemCommand());
+
+
         GamemodeCommand gamemodeCommand = new GamemodeCommand();
         for (String cmd : new String[]{"gmc", "gms", "gma", "gmsp"}) {
             getCommand(cmd).setExecutor(gamemodeCommand);
         }
 
-        registerItems();
+        registerItems();registerEnchants();registerEnchantAbilities();
         getServer().getPluginManager().registerEvents(new AbilityListener(), this);
+        getServer().getPluginManager().registerEvents(new com.power16.skyblockCopy.listeners.ItemListMenuListener(), this);
 
 
         getCommand("firstItem").setExecutor(new FirstItemCommand());
@@ -85,7 +104,25 @@ public final class SkyblockCopy extends JavaPlugin {
         return sharedMethods;
     }
 
+    public EnchantRegistry getEnchantRegistry() {
+        return enchantRegistry;
+    }
+
+    public EnchantManager getEnchantManager() {
+        return enchantManager;
+    }
+
     public void registerItems() {
         ItemRegistry.register(new DefaultItem());
     }
+
+    public void registerEnchants() {
+        EnchantRegistry.register(new Telekinesis());
+    }
+
+    public void registerEnchantAbilities() {
+
+        getServer().getPluginManager().registerEvents(new com.power16.skyblockCopy.itemManager.enchantAbilities.Telekinesis(), this);
+    }
+
 }
