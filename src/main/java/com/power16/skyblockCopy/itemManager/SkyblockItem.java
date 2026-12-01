@@ -12,7 +12,7 @@ import org.bukkit.persistence.PersistentDataType;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class SkyblockItem {
+public abstract class SkyblockItem implements AbilityHooks {
 
     public static final NamespacedKey ID_KEY = NamespacedKey.fromString("skyblockcopy:item_id");
 
@@ -27,6 +27,8 @@ public abstract class SkyblockItem {
     protected abstract String displayItemType();  // e.g. "SWORD"
     protected Ability[] abilities() { return new Ability[]{}; }
     protected AppliedEnchant[] enchants() { return new AppliedEnchant[]{}; }
+
+    protected void editMeta(ItemMeta meta) {}
 
     public String getItemID() {
         return itemID();
@@ -97,6 +99,8 @@ public abstract class SkyblockItem {
 
         meta.getPersistentDataContainer().set(ID_KEY, PersistentDataType.STRING, itemID());
         meta.getPersistentDataContainer().set(ENCHANT_START_KEY, PersistentDataType.INTEGER, enchantStart);
+
+        editMeta(meta);
 
         stack.setItemMeta(meta);
 

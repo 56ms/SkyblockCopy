@@ -1,11 +1,10 @@
 package com.power16.skyblockCopy.itemManager;
 
 import com.power16.skyblockCopy.SkyblockCopy;
-import org.bukkit.event.Listener;
 
 import java.util.List;
 
-public abstract class SkyblockEnchant implements Listener {
+public abstract class SkyblockEnchant implements AbilityHooks {
 
     protected abstract String enchantID();
 

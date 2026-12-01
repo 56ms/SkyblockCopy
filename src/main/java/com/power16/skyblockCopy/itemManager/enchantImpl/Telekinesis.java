@@ -1,9 +1,13 @@
 package com.power16.skyblockCopy.itemManager.enchantImpl;
 
 import com.power16.skyblockCopy.itemManager.SkyblockEnchant;
-import org.bukkit.event.Event;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockDropItemEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.Map;
 
 public class Telekinesis extends SkyblockEnchant {
     @Override
@@ -21,12 +25,31 @@ public class Telekinesis extends SkyblockEnchant {
         return "Allows you to automatically pickup blocks when broken and mob drops when killed.";
     }
 
-
     @Override
     protected Integer maxLevel() {
         return 1;
     }
 
+    @Override
+    public void onBlockDrop(Player player, BlockDropItemEvent event, int level) {
+        for (Item drop : event.getItems()) {
+            give(player, drop.getItemStack());
+        }
+        event.getItems().clear();
+    }
 
+    @Override
+    public void onKill(Player player, EntityDeathEvent event, int level) {
+        if (event.getEntity() instanceof Player) return; // mob drops only
 
+        for (ItemStack item : event.getDrops()) {
+            give(player, item);
+        }
+        event.getDrops().clear();
+    }
+
+    private void give(Player player, ItemStack item) {
+        Map<Integer, ItemStack> leftovers = player.getInventory().addItem(item.clone());
+        leftovers.values().forEach(left -> player.getWorld().dropItemNaturally(player.getLocation(), left));
+    }
 }

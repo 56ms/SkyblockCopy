@@ -8,6 +8,7 @@
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/data/ProfileManager.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/Ability.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/AbilityCost.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/AbilityHooks.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/AppliedEnchant.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/EnchantManager.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/EnchantRegistry.java
@@ -15,8 +16,6 @@
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/Rarity.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/SkyblockEnchant.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/SkyblockItem.java
-/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantAbilities/Flame.java
-/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantAbilities/Telekinesis.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantImpl/Flame.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/enchantImpl/Telekinesis.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/itemManager/itemImpl/DefaultItem.java
