@@ -1,10 +1,15 @@
 package com.power16.skyblockCopy.enchants.impl.flame;
 
+import com.power16.skyblockCopy.SkyblockCopy;
 import com.power16.skyblockCopy.enchants.SkyblockEnchant;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public class Flame extends SkyblockEnchant {
+
+    public Integer getDamagePerLevel() {return 50;}
+
     @Override
     protected String enchantID() {
         return "flame";
@@ -17,7 +22,7 @@ public class Flame extends SkyblockEnchant {
 
     @Override
     protected String description(int level) {
-        return "Catches enemies on fire and does " + level*50 + " damager per second for 5 seconds!";
+        return "Catches enemies on fire and does " + (level*getDamagePerLevel()) + " damager per second for 5 seconds!";
     }
 
     @Override
@@ -27,6 +32,7 @@ public class Flame extends SkyblockEnchant {
 
     @Override
     public void onHit(Player player, EntityDamageByEntityEvent event, int level) {
-        new FlameRunnable(player, event.getEntity(), level).run();
+        if (!(event.getEntity() instanceof LivingEntity target)) return;
+        FlameRunnable.apply(player, target, level);
     }
 }

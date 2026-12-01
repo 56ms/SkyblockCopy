@@ -1,27 +1,77 @@
 package com.power16.skyblockCopy.enchants.impl.flame;
 
-import org.bukkit.entity.Entity;
+import com.power16.skyblockCopy.SkyblockCopy;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.HandlerList;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class FlameRunnable extends BukkitRunnable {
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
-    public Player player;
-    public Entity entity;
-    public Integer level;
+public class FlameRunnable extends BukkitRunnable implements Listener {
 
-    FlameRunnable(Player player, Entity entity, Integer level) {
-        this.player = player;
-        this.entity = entity;
-        this.level = level;
-        Integer damagePerSecond = level*50;
+    private static final Map<UUID, FlameRunnable> ACTIVE = new HashMap<>();
+    private static final int SECONDS = 5;
+
+    private Player player;
+    private final LivingEntity target;
+    private int damagePerSecond;
+    private int secondsLeft;
+
+    private FlameRunnable(LivingEntity target) {
+        this.target = target;
     }
-//            event.getEntity().setFireTicks(100);
 
+    public static void apply(Player player, LivingEntity target, int level) {
+        FlameRunnable task = ACTIVE.get(target.getUniqueId());
 
+        if (task == null) {
+            task = new FlameRunnable(target);
+            ACTIVE.put(target.getUniqueId(), task);
+            Bukkit.getPluginManager().registerEvents(task, SkyblockCopy.getInstance());
+            task.runTaskTimer(SkyblockCopy.getInstance(), 20L, 20L);
+        }
 
+        task.player = player;
+        task.damagePerSecond = level * new Flame().getDamagePerLevel();
+        task.secondsLeft = SECONDS;
+        target.setFireTicks(SECONDS * 20);
+    }
 
     @Override
     public void run() {
+        if (!target.isValid() || target.isInWater()) {
+            stop();
+            return;
+        }
+
+        // Keeps kill credit for Telekinesis
+        if (target.getKiller() == null) target.setKiller(player);
+
+        target.damage(damagePerSecond);
+        secondsLeft--;
+
+        if (secondsLeft <= 0) stop();
+    }
+
+    private void stop() {
+        cancel();
+        HandlerList.unregisterAll(this);
+        ACTIVE.remove(target.getUniqueId());
+        target.setFireTicks(0);
+    }
+
+    @EventHandler
+    public void onFireTicks(EntityDamageEvent event) {
+        if (event.getCause() != EntityDamageEvent.DamageCause.FIRE_TICK) return;
+        if (!event.getEntity().equals(target)) return;
+
+        event.setCancelled(true);
     }
 }
