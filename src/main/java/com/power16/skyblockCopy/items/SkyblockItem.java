@@ -9,12 +9,14 @@ import com.power16.skyblockCopy.items.abilities.Ability;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public abstract class SkyblockItem implements AbilityHooks {
@@ -32,8 +34,12 @@ public abstract class SkyblockItem implements AbilityHooks {
     protected abstract String displayItemType();  // e.g. "SWORD"
     protected Ability[] abilities() { return new Ability[]{}; }
     protected AppliedEnchant[] enchants() { return new AppliedEnchant[]{}; }
-
+    protected HashMap<String, Integer> baseStats() {
+        return new HashMap<>(){};
+    }
     protected void editMeta(ItemMeta meta) {}
+
+    protected EquipmentSlot equipmentSlot() {return EquipmentSlot.HAND;}
 
     public String getItemID() {
         return itemID();
@@ -128,4 +134,8 @@ public abstract class SkyblockItem implements AbilityHooks {
         lines.addAll(SkyblockCopy.getInstance().getSharedMethods().wrap(colored));
         lines.add("");
     }
+
+    public HashMap<String, Integer> getBaseStats() {return baseStats();}
+
+    public EquipmentSlot getEquipmentSlot() {return equipmentSlot();}
 }

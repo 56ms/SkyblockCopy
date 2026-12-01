@@ -15,8 +15,10 @@ import com.power16.skyblockCopy.items.impl.FlamingSword;
 import com.power16.skyblockCopy.items.impl.MasterPickaxe;
 import com.power16.skyblockCopy.listeners.AbilityListener;
 import com.power16.skyblockCopy.listeners.PlayerConnectionListener;
+import com.power16.skyblockCopy.tasks.ActionbarTask;
 import com.power16.skyblockCopy.utils.SharedConfig;
 import com.power16.skyblockCopy.utils.SharedMethods;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -75,6 +77,8 @@ public final class SkyblockCopy extends JavaPlugin {
 
 
         getLogger().info("SkyblockCopy Enabled!");
+
+        new ActionbarTask().run();
     }
 
     @Override
