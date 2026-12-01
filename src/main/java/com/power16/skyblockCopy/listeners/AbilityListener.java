@@ -9,7 +9,9 @@ import com.power16.skyblockCopy.itemManager.ItemRegistry;
 import com.power16.skyblockCopy.itemManager.SkyblockEnchant;
 import com.power16.skyblockCopy.itemManager.SkyblockItem;
 import org.bukkit.ChatColor;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -22,12 +24,18 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.metadata.MetadataValue;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.util.UUID;
 import java.util.function.ObjIntConsumer;
 
-
 public class AbilityListener implements Listener {
+
+    private static final String LAST_HIT_KEY = "skyblockcopy:last_hit";
+
+    private record LastHit(UUID attacker, ItemStack weapon) {}
 
     @EventHandler(ignoreCancelled = true)
     public void onStartBreak(BlockDamageEvent event) {
@@ -49,14 +57,25 @@ public class AbilityListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
-        if (!(event.getDamager() instanceof Player player)) return;
-        forEachHeld(player, (hooks, level) -> hooks.onHit(player, event, level));
+        if (event.getDamager() instanceof Player player) {
+            ItemStack weapon = player.getInventory().getItemInMainHand().clone();
+            event.getEntity().setMetadata(LAST_HIT_KEY, new FixedMetadataValue(
+                    SkyblockCopy.getInstance(), new LastHit(player.getUniqueId(), weapon)));
+
+            forEachAbility(weapon, (hooks, level) -> hooks.onHit(player, event, level));
+        } else if (event.getDamager() instanceof Projectile projectile
+                && projectile.getShooter() instanceof Player) {
+            event.getEntity().removeMetadata(LAST_HIT_KEY, SkyblockCopy.getInstance());
+        }
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onKill(EntityDeathEvent event) {
-        if (!(event.getDamageSource().getCausingEntity() instanceof Player player)) return;
-        forEachHeld(player, (hooks, level) -> hooks.onKill(player, event, level));
+        Player player = event.getEntity().getKiller();
+        if (player == null) return;
+
+        ItemStack weapon = getWeaponUsed(event.getEntity(), player);
+        forEachAbility(weapon, (hooks, level) -> hooks.onKill(player, event, level));
     }
 
     @EventHandler
@@ -94,15 +113,26 @@ public class AbilityListener implements Listener {
         }
     }
 
+    private ItemStack getWeaponUsed(LivingEntity entity, Player killer) {
+        for (MetadataValue value : entity.getMetadata(LAST_HIT_KEY)) {
+            if (value.value() instanceof LastHit hit && hit.attacker().equals(killer.getUniqueId())) {
+                return hit.weapon();
+            }
+        }
+        return killer.getInventory().getItemInMainHand();
+    }
 
     private void forEachHeld(Player player, ObjIntConsumer<AbilityHooks> action) {
-        ItemStack held = player.getInventory().getItemInMainHand();
-        if (held.getType().isAir() || !held.hasItemMeta()) return;
+        forEachAbility(player.getInventory().getItemInMainHand(), action);
+    }
 
-        SkyblockItem item = getSkyblockItem(held);
+    private void forEachAbility(ItemStack stack, ObjIntConsumer<AbilityHooks> action) {
+        if (stack.getType().isAir() || !stack.hasItemMeta()) return;
+
+        SkyblockItem item = getSkyblockItem(stack);
         if (item != null) action.accept(item, 1);
 
-        SkyblockCopy.getInstance().getEnchantManager().getEnchantLevels(held).forEach((id, level) -> {
+        SkyblockCopy.getInstance().getEnchantManager().getEnchantLevels(stack).forEach((id, level) -> {
             SkyblockEnchant enchant = EnchantRegistry.get(id);
             if (enchant != null) action.accept(enchant, level);
         });
