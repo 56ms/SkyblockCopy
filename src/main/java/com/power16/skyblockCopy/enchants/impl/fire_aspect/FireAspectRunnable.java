@@ -1,4 +1,4 @@
-package com.power16.skyblockCopy.enchants.impl.flame;
+package com.power16.skyblockCopy.enchants.impl.fire_aspect;
 
 import com.power16.skyblockCopy.SkyblockCopy;
 import org.bukkit.Bukkit;
@@ -14,9 +14,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class FlameRunnable extends BukkitRunnable implements Listener {
+public class FireAspectRunnable extends BukkitRunnable implements Listener {
 
-    private static final Map<UUID, FlameRunnable> ACTIVE = new HashMap<>();
+    private static final Map<UUID, FireAspectRunnable> ACTIVE = new HashMap<>();
     private static final int SECONDS = 5;
 
     private Player player;
@@ -24,22 +24,22 @@ public class FlameRunnable extends BukkitRunnable implements Listener {
     private int damagePerSecond;
     private int secondsLeft;
 
-    private FlameRunnable(LivingEntity target) {
+    private FireAspectRunnable(LivingEntity target) {
         this.target = target;
     }
 
     public static void apply(Player player, LivingEntity target, int level) {
-        FlameRunnable task = ACTIVE.get(target.getUniqueId());
+        FireAspectRunnable task = ACTIVE.get(target.getUniqueId());
 
         if (task == null) {
-            task = new FlameRunnable(target);
+            task = new FireAspectRunnable(target);
             ACTIVE.put(target.getUniqueId(), task);
             Bukkit.getPluginManager().registerEvents(task, SkyblockCopy.getInstance());
             task.runTaskTimer(SkyblockCopy.getInstance(), 20L, 20L);
         }
 
         task.player = player;
-        task.damagePerSecond = level * new Flame().getDamagePerLevel();
+        task.damagePerSecond = level * new FireAspect().getDamagePerLevel();
         task.secondsLeft = SECONDS;
         target.setFireTicks(SECONDS * 20);
     }

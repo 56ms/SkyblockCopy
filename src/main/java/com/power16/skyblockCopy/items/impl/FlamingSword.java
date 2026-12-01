@@ -3,7 +3,7 @@ package com.power16.skyblockCopy.items.impl;
 import com.power16.skyblockCopy.enchants.AppliedEnchant;
 import com.power16.skyblockCopy.items.Rarity;
 import com.power16.skyblockCopy.items.SkyblockItem;
-import com.power16.skyblockCopy.enchants.impl.flame.Flame;
+import com.power16.skyblockCopy.enchants.impl.fire_aspect.FireAspect;
 import org.bukkit.Material;
 
 public class FlamingSword extends SkyblockItem {
@@ -43,5 +43,5 @@ public class FlamingSword extends SkyblockItem {
     }
 
     @Override
-    protected AppliedEnchant[] enchants() { return new AppliedEnchant[]{new AppliedEnchant(new Flame(), 1)}; }
+    protected AppliedEnchant[] enchants() { return new AppliedEnchant[]{new AppliedEnchant(new FireAspect(), 1)}; }
 }

@@ -1,6 +1,7 @@
 package com.power16.skyblockCopy.listeners;
 
 import com.power16.skyblockCopy.SkyblockCopy;
+import com.power16.skyblockCopy.commands.GetItemCommand;
 import com.power16.skyblockCopy.items.abilities.Ability;
 import com.power16.skyblockCopy.items.abilities.AbilityCost;
 import com.power16.skyblockCopy.items.abilities.AbilityHooks;
@@ -36,6 +37,7 @@ public class AbilityListener implements Listener {
     private static final String LAST_HIT_KEY = "skyblockcopy:last_hit";
 
     private record LastHit(UUID attacker, ItemStack weapon) {}
+
 
     @EventHandler(ignoreCancelled = true)
     public void onStartBreak(BlockDamageEvent event) {
@@ -130,7 +132,7 @@ public class AbilityListener implements Listener {
         if (stack.getType().isAir() || !stack.hasItemMeta()) return;
 
         SkyblockItem item = getSkyblockItem(stack);
-        if (item != null) action.accept(item, 1);
+        if (item != null && item.getItemID().equals(GetItemCommand.BOOK_ID)) return;
 
         SkyblockCopy.getInstance().getEnchantManager().getEnchantLevels(stack).forEach((id, level) -> {
             SkyblockEnchant enchant = EnchantRegistry.get(id);

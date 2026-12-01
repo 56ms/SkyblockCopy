@@ -1,16 +1,16 @@
 package com.power16.skyblockCopy;
 
 import com.power16.skyblockCopy.commands.EnchantCommand;
-import com.power16.skyblockCopy.commands.FirstItemCommand;
 import com.power16.skyblockCopy.commands.GamemodeCommand;
 import com.power16.skyblockCopy.commands.GodCommand;
 import com.power16.skyblockCopy.data.ProfileManager;
 import com.power16.skyblockCopy.enchants.EnchantManager;
 import com.power16.skyblockCopy.enchants.EnchantRegistry;
 import com.power16.skyblockCopy.items.ItemRegistry;
-import com.power16.skyblockCopy.enchants.impl.flame.Flame;
+import com.power16.skyblockCopy.enchants.impl.fire_aspect.FireAspect;
 import com.power16.skyblockCopy.enchants.impl.telekinesis.Telekinesis;
 import com.power16.skyblockCopy.items.impl.DefaultItem;
+import com.power16.skyblockCopy.items.impl.EnchantedBook;
 import com.power16.skyblockCopy.items.impl.FlamingSword;
 import com.power16.skyblockCopy.items.impl.MasterPickaxe;
 import com.power16.skyblockCopy.listeners.AbilityListener;
@@ -70,8 +70,6 @@ public final class SkyblockCopy extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new com.power16.skyblockCopy.listeners.ItemListMenuListener(), this);
 
 
-        getCommand("firstItem").setExecutor(new FirstItemCommand());
-
         getServer().getScheduler().runTaskTimer(this, () -> profileManager.saveAll(), 6000L, 6000L);
 
 
@@ -120,11 +118,12 @@ public final class SkyblockCopy extends JavaPlugin {
         ItemRegistry.register(new DefaultItem());
         ItemRegistry.register(new FlamingSword());
         ItemRegistry.register(new MasterPickaxe());
+        ItemRegistry.register(new EnchantedBook());
     }
 
     public void registerEnchants() {
         EnchantRegistry.register(new Telekinesis());
-        EnchantRegistry.register(new Flame());
+        EnchantRegistry.register(new FireAspect());
     }
 
 }

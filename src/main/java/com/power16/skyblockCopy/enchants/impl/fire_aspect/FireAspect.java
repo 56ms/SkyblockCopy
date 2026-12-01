@@ -1,28 +1,27 @@
-package com.power16.skyblockCopy.enchants.impl.flame;
+package com.power16.skyblockCopy.enchants.impl.fire_aspect;
 
-import com.power16.skyblockCopy.SkyblockCopy;
 import com.power16.skyblockCopy.enchants.SkyblockEnchant;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
-public class Flame extends SkyblockEnchant {
+public class FireAspect extends SkyblockEnchant {
 
     public Integer getDamagePerLevel() {return 50;}
 
     @Override
     protected String enchantID() {
-        return "flame";
+        return "fire_aspect";
     }
 
     @Override
     protected String enchantName() {
-        return "Flame";
+        return "Fire Aspect";
     }
 
     @Override
     protected String description(int level) {
-        return "Catches enemies on fire and does " + (level*getDamagePerLevel()) + " damager per second for 5 seconds!";
+        return "Catches enemies on fire and does " + (level*getDamagePerLevel()) + " damage per second for 5 seconds!";
     }
 
     @Override
@@ -33,6 +32,6 @@ public class Flame extends SkyblockEnchant {
     @Override
     public void onHit(Player player, EntityDamageByEntityEvent event, int level) {
         if (!(event.getEntity() instanceof LivingEntity target)) return;
-        FlameRunnable.apply(player, target, level);
+        FireAspectRunnable.apply(player, target, level);
     }
 }
