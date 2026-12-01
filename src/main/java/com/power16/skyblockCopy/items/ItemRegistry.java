@@ -1,4 +1,4 @@
-package com.power16.skyblockCopy.itemManager;
+package com.power16.skyblockCopy.items;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;

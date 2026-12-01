@@ -1,7 +1,6 @@
 package com.power16.skyblockCopy.commands;
 
-import com.power16.skyblockCopy.itemManager.ItemRegistry;
-import com.power16.skyblockCopy.itemManager.itemImpl.DefaultItem;
+import com.power16.skyblockCopy.items.ItemRegistry;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;

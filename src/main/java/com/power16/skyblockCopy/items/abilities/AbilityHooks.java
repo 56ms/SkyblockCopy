@@ -1,4 +1,4 @@
-package com.power16.skyblockCopy.itemManager;
+package com.power16.skyblockCopy.items.abilities;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -19,4 +19,5 @@ public interface AbilityHooks {
     default void onHit(Player player, EntityDamageByEntityEvent event, int level) {}
 
     default void onKill(Player player, EntityDeathEvent event, int level) {}
+
 }

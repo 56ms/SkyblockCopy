@@ -1,4 +1,4 @@
-package com.power16.skyblockCopy.itemManager;
+package com.power16.skyblockCopy.items.abilities;
 
 import org.bukkit.entity.Player;
 import java.util.List;

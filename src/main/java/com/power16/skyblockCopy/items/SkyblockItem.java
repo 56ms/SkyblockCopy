@@ -1,6 +1,11 @@
-package com.power16.skyblockCopy.itemManager;
+package com.power16.skyblockCopy.items;
 
 import com.power16.skyblockCopy.SkyblockCopy;
+import com.power16.skyblockCopy.items.abilities.AbilityCost;
+import com.power16.skyblockCopy.items.abilities.AbilityHooks;
+import com.power16.skyblockCopy.enchants.AppliedEnchant;
+import com.power16.skyblockCopy.enchants.EnchantManager;
+import com.power16.skyblockCopy.items.abilities.Ability;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;

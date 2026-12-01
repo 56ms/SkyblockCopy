@@ -1,8 +1,8 @@
-package com.power16.skyblockCopy.itemManager.itemImpl;
+package com.power16.skyblockCopy.items.impl;
 
-import com.power16.skyblockCopy.itemManager.Ability;
-import com.power16.skyblockCopy.itemManager.Rarity;
-import com.power16.skyblockCopy.itemManager.SkyblockItem;
+import com.power16.skyblockCopy.items.abilities.Ability;
+import com.power16.skyblockCopy.items.Rarity;
+import com.power16.skyblockCopy.items.SkyblockItem;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;

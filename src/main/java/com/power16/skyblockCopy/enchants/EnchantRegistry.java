@@ -1,4 +1,4 @@
-package com.power16.skyblockCopy.itemManager;
+package com.power16.skyblockCopy.enchants;
 
 import java.util.HashMap;
 import java.util.Map;

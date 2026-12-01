@@ -1,9 +1,9 @@
-package com.power16.skyblockCopy.itemManager.itemImpl;
+package com.power16.skyblockCopy.items.impl;
 
-import com.power16.skyblockCopy.itemManager.AppliedEnchant;
-import com.power16.skyblockCopy.itemManager.Rarity;
-import com.power16.skyblockCopy.itemManager.SkyblockItem;
-import com.power16.skyblockCopy.itemManager.enchantImpl.Flame;
+import com.power16.skyblockCopy.enchants.AppliedEnchant;
+import com.power16.skyblockCopy.items.Rarity;
+import com.power16.skyblockCopy.items.SkyblockItem;
+import com.power16.skyblockCopy.enchants.impl.flame.Flame;
 import org.bukkit.Material;
 
 public class FlamingSword extends SkyblockItem {

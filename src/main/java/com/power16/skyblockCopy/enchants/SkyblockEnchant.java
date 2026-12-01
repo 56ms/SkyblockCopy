@@ -1,6 +1,7 @@
-package com.power16.skyblockCopy.itemManager;
+package com.power16.skyblockCopy.enchants;
 
 import com.power16.skyblockCopy.SkyblockCopy;
+import com.power16.skyblockCopy.items.abilities.AbilityHooks;
 
 import java.util.List;
 
@@ -10,7 +11,7 @@ public abstract class SkyblockEnchant implements AbilityHooks {
 
     protected abstract String enchantName();
 
-    protected abstract String description();
+    protected abstract String description(int level);
 
     protected abstract Integer maxLevel();
 
@@ -18,7 +19,7 @@ public abstract class SkyblockEnchant implements AbilityHooks {
 
     public String getName() { return enchantName(); }
 
-    public List<String> getDescription() { return SkyblockCopy.getInstance().getSharedMethods().wrap(description()); }
+    public List<String> getDescription(int level) { return SkyblockCopy.getInstance().getSharedMethods().wrap(description(level)); }
 
     public Integer getMaxLevel() { return maxLevel(); }
 }

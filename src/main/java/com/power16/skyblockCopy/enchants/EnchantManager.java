@@ -1,6 +1,7 @@
-package com.power16.skyblockCopy.itemManager;
+package com.power16.skyblockCopy.enchants;
 
 import com.power16.skyblockCopy.SkyblockCopy;
+import com.power16.skyblockCopy.items.SkyblockItem;
 import org.bukkit.ChatColor;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -87,7 +88,7 @@ public class EnchantManager {
 
             enchantLines.add(ChatColor.BLUE + enchant.getName() + " "
                     + SkyblockCopy.getInstance().getSharedMethods().toRoman(level));
-            for (String line : enchant.getDescription()) {
+            for (String line : enchant.getDescription(level)) {
                 enchantLines.add(ChatColor.GRAY + line);
             }
         });

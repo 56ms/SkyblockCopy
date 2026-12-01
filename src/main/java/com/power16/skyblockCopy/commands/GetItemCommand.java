@@ -1,7 +1,7 @@
 package com.power16.skyblockCopy.commands;
 
-import com.power16.skyblockCopy.itemManager.ItemRegistry;
-import com.power16.skyblockCopy.itemManager.SkyblockItem;
+import com.power16.skyblockCopy.items.ItemRegistry;
+import com.power16.skyblockCopy.items.SkyblockItem;
 import com.power16.skyblockCopy.menus.ItemListMenu;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;

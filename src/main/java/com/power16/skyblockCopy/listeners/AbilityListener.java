@@ -1,13 +1,13 @@
 package com.power16.skyblockCopy.listeners;
 
 import com.power16.skyblockCopy.SkyblockCopy;
-import com.power16.skyblockCopy.itemManager.Ability;
-import com.power16.skyblockCopy.itemManager.AbilityCost;
-import com.power16.skyblockCopy.itemManager.AbilityHooks;
-import com.power16.skyblockCopy.itemManager.EnchantRegistry;
-import com.power16.skyblockCopy.itemManager.ItemRegistry;
-import com.power16.skyblockCopy.itemManager.SkyblockEnchant;
-import com.power16.skyblockCopy.itemManager.SkyblockItem;
+import com.power16.skyblockCopy.items.abilities.Ability;
+import com.power16.skyblockCopy.items.abilities.AbilityCost;
+import com.power16.skyblockCopy.items.abilities.AbilityHooks;
+import com.power16.skyblockCopy.enchants.EnchantRegistry;
+import com.power16.skyblockCopy.items.ItemRegistry;
+import com.power16.skyblockCopy.enchants.SkyblockEnchant;
+import com.power16.skyblockCopy.items.SkyblockItem;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;

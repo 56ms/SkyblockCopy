@@ -1,6 +1,6 @@
-package com.power16.skyblockCopy.itemManager.enchantImpl;
+package com.power16.skyblockCopy.enchants.impl.telekinesis;
 
-import com.power16.skyblockCopy.itemManager.SkyblockEnchant;
+import com.power16.skyblockCopy.enchants.SkyblockEnchant;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockDropItemEvent;
@@ -21,7 +21,7 @@ public class Telekinesis extends SkyblockEnchant {
     }
 
     @Override
-    protected String description() {
+    protected String description(int level) {
         return "Allows you to automatically pickup blocks when broken and mob drops when killed.";
     }
 
