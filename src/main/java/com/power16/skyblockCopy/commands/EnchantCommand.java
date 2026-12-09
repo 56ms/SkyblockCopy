@@ -1,8 +1,8 @@
 package com.power16.skyblockCopy.commands;
 
-import com.power16.skyblockCopy.itemManager.EnchantManager;
-import com.power16.skyblockCopy.itemManager.EnchantRegistry;
-import com.power16.skyblockCopy.itemManager.SkyblockEnchant;
+import com.power16.skyblockCopy.enchants.EnchantManager;
+import com.power16.skyblockCopy.enchants.EnchantRegistry;
+import com.power16.skyblockCopy.enchants.SkyblockEnchant;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

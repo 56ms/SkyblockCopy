@@ -4,8 +4,21 @@ main: com.power16.skyblockCopy.SkyblockCopy
 api-version: '1.21'
 commands:
   getitem:
+    usage: /<command> [item]
+    permission: PowerSkyblock.commands.itemcommand
+    aliases:
+      - giveitem
+      - item
+      - ci
+      - createitem
+      - create_item
   sbenchant:
-  firstItem:
+    usage: /<command> <enchant>
+    permission: PowerSkyblock.commands.enchant
+    aliases:
+      - enchant
+      - enchantitem
+      - enchant_item
   god:
     description: Toggle invulnerability.
     usage: /<command>
@@ -26,6 +39,8 @@ commands:
     description: Switch to spectator mode
     usage: /<command> [player]
     permission: PowerSkyblock.commands.gamemode.gmsp
+
+
 permissions:
   PowerSkyblock.*:
     default: op
@@ -39,6 +54,8 @@ permissions:
     children:
       - PowerSkyblock.commands.god
       - PowerSkyblock.commands.gamemode.*
+      - PowerSkyblock.commands.itemcommand
+      - PowerSkyblock.commands.enchant
 
   PowerSkyblock.commands.god:
     default: op
@@ -61,3 +78,11 @@ permissions:
     description: Gives user access to switch gamemode to Adventure.
   PowerSkyblock.commands.gamemode.gmsp:
     description: Gives user access to switch gamemode to Spectator.
+
+  PowerSkyblock.commands.itemcommand:
+    description: Gives user access to summon in items.
+    default: op
+
+  PowerSkyblock.commands.enchant:
+    description: Gives user access to enchant items.
+    default: op

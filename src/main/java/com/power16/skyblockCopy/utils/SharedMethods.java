@@ -9,19 +9,33 @@ import java.util.List;
 public class SharedMethods {
 
     public List<String> wrap(String text) {
-        Integer maxLength = SkyblockCopy.getInstance().getSharedConfig().getMaxLoreLineSize();
+        int maxLength = SkyblockCopy.getInstance().getSharedConfig().getMaxLoreLineSize();
+        String defaultColor = ChatColor.GRAY.toString();
+        text = text.replace(ChatColor.RESET.toString(), defaultColor);
+
         List<String> lines = new ArrayList<>();
-        StringBuilder line = new StringBuilder();
+        String color = defaultColor;
+        StringBuilder line = new StringBuilder(color);
+        int length = 0;
 
         for (String word : text.split(" ")) {
-            if (line.length() > 0 && line.length() + 1 + word.length() > maxLength) {
-                lines.add(ChatColor.GRAY + line.toString());
-                line = new StringBuilder();
+            int wordLength = ChatColor.stripColor(word).length();
+
+            if (length > 0 && length + 1 + wordLength > maxLength) {
+                lines.add(line.toString());
+                line = new StringBuilder(color);
+                length = 0;
             }
-            if (line.length() > 0) line.append(' ');
-            line.append(ChatColor.GRAY +word);
+            if (length > 0) {
+                line.append(' ');
+                length++;
+            }
+            line.append(word);
+            length += wordLength;
+            color = ChatColor.getLastColors(color + word);
         }
-        if (line.length() > 0) lines.add(ChatColor.GRAY +line.toString());
+
+        if (length > 0) lines.add(line.toString());
         return lines;
     }
 

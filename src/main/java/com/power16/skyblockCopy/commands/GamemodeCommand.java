@@ -47,7 +47,7 @@ public class GamemodeCommand implements CommandExecutor {
             return true;
         }
         target.setGameMode(mode);
-        String lowerCaseGamemode = mode.name().substring(0).toUpperCase().substring(1).toLowerCase();
+        String lowerCaseGamemode = mode.name().substring(0, 1) + mode.name().substring(1).toLowerCase();
         target.sendMessage(ChatColor.YELLOW + "Gamemode set to " + lowerCaseGamemode);
         if (target != sender) {
             sender.sendMessage(ChatColor.GREEN + "Set " + target.getName() + "'s gamemode to " + lowerCaseGamemode + ".");
