@@ -17,6 +17,7 @@ import com.power16.skyblockCopy.listeners.AbilityListener;
 import com.power16.skyblockCopy.listeners.PlayerConnectionListener;
 import com.power16.skyblockCopy.players.StatsListener;
 import com.power16.skyblockCopy.tasks.ActionbarTask;
+import com.power16.skyblockCopy.tasks.SidebarTask;
 import com.power16.skyblockCopy.tasks.StatsTask;
 import com.power16.skyblockCopy.utils.SharedConfig;
 import com.power16.skyblockCopy.utils.SharedMethods;
@@ -83,6 +84,8 @@ public final class SkyblockCopy extends JavaPlugin {
         new ActionbarTask().runTaskTimer(this, 0l, 20l);
         getServer().getPluginManager().registerEvents(new StatsListener(), this);
         new StatsTask().runTaskTimer(this, 0L, 20L);
+        for (Player player : Bukkit.getOnlinePlayers()) {
+        new SidebarTask(player, profileManager).runTaskTimer(this, 0L, 20L);}
     }
 
     @Override
