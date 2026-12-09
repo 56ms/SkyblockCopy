@@ -1,13 +1,17 @@
 package com.power16.skyblockCopy.items.impl;
 
+import com.power16.skyblockCopy.items.ItemType;
 import com.power16.skyblockCopy.items.Rarity;
 import com.power16.skyblockCopy.items.SkyblockItem;
 import com.power16.skyblockCopy.items.abilities.Ability;
+import com.power16.skyblockCopy.players.Stat;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
+
+import java.util.Map;
 
 
 public class AspectOfTheEnd extends SkyblockItem {
@@ -42,9 +46,16 @@ public class AspectOfTheEnd extends SkyblockItem {
     }
 
     @Override
-    protected String displayItemType() {
-        return "SWORD";
+    protected ItemType displayItemType() {
+        return ItemType.Sword;
     }
+
+    @Override
+    protected Map<Stat, Integer> baseStats() { return Map.of(
+        Stat.DAMAGE, 100,
+        Stat.STRENGTH, 100
+
+    ); }
 
     @Override
     protected Ability[] abilities() { return new Ability[]{new

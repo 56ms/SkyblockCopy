@@ -1,6 +1,7 @@
 package com.power16.skyblockCopy.enchants;
 
 import com.power16.skyblockCopy.SkyblockCopy;
+import com.power16.skyblockCopy.items.ItemType;
 import com.power16.skyblockCopy.items.abilities.AbilityHooks;
 
 import java.util.List;
@@ -14,6 +15,8 @@ public abstract class SkyblockEnchant implements AbilityHooks {
     protected abstract String description(int level);
 
     protected abstract Integer maxLevel();
+
+    protected abstract ItemType[] allowedItemTypes();
 
     public String getEnchantID() { return enchantID(); }
 

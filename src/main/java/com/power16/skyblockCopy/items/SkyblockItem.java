@@ -33,7 +33,7 @@ public abstract class SkyblockItem implements AbilityHooks {
     protected abstract String beforeLore();
     protected abstract String afterLore();
     protected abstract Rarity rarity();
-    protected abstract String displayItemType();  // e.g. "SWORD"
+    protected abstract ItemType displayItemType();  // e.g. "SWORD"
     protected Ability[] abilities() { return new Ability[]{}; }
     protected AppliedEnchant[] enchants() { return new AppliedEnchant[]{}; }
     protected Map<Stat, Integer> baseStats() { return Map.of(); }
@@ -53,7 +53,7 @@ public abstract class SkyblockItem implements AbilityHooks {
         return rarity();
     }
 
-    public String getDisplayItemType() {
+    public ItemType getDisplayItemType() {
         return displayItemType();
     }
 
@@ -112,7 +112,7 @@ public abstract class SkyblockItem implements AbilityHooks {
             }
         }
 
-        lines.add(rarity().getChatColor() + "" + ChatColor.BOLD + rarity().name().toUpperCase() + " " + displayItemType());
+        lines.add(rarity().getChatColor() + "" + ChatColor.BOLD + rarity().name().toUpperCase() + " " + displayItemType().getItemTypeName());
 
         meta.setLore(lines);
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_UNBREAKABLE);

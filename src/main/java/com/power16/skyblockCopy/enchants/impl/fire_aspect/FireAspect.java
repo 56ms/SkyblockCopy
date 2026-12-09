@@ -1,6 +1,7 @@
 package com.power16.skyblockCopy.enchants.impl.fire_aspect;
 
 import com.power16.skyblockCopy.enchants.SkyblockEnchant;
+import com.power16.skyblockCopy.items.ItemType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -27,6 +28,11 @@ public class FireAspect extends SkyblockEnchant {
     @Override
     protected Integer maxLevel() {
         return 3;
+    }
+
+    @Override
+    protected ItemType[] allowedItemTypes() {
+        return new ItemType[]{ItemType.Sword};
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.power16.skyblockCopy.enchants.impl.telekinesis;
 
 import com.power16.skyblockCopy.enchants.SkyblockEnchant;
+import com.power16.skyblockCopy.items.ItemType;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockDropItemEvent;
@@ -28,6 +29,11 @@ public class Telekinesis extends SkyblockEnchant {
     @Override
     protected Integer maxLevel() {
         return 1;
+    }
+
+    @Override
+    protected ItemType[] allowedItemTypes() {
+        return ItemType.values();
     }
 
     @Override

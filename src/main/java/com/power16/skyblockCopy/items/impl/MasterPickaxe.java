@@ -1,5 +1,6 @@
 package com.power16.skyblockCopy.items.impl;
 
+import com.power16.skyblockCopy.items.ItemType;
 import com.power16.skyblockCopy.items.Rarity;
 import com.power16.skyblockCopy.items.SkyblockItem;
 import org.bukkit.ChatColor;
@@ -43,8 +44,8 @@ public class MasterPickaxe extends SkyblockItem {
     }
 
     @Override
-    protected String displayItemType() {
-        return "PICKAXE";
+    protected ItemType displayItemType() {
+        return ItemType.Pickaxe;
     }
 
     @Override

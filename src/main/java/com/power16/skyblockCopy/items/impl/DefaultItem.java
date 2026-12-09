@@ -1,5 +1,6 @@
 package com.power16.skyblockCopy.items.impl;
 
+import com.power16.skyblockCopy.items.ItemType;
 import com.power16.skyblockCopy.items.abilities.Ability;
 import com.power16.skyblockCopy.items.Rarity;
 import com.power16.skyblockCopy.items.SkyblockItem;
@@ -40,8 +41,8 @@ public class DefaultItem extends SkyblockItem {
     }
 
     @Override
-    protected String displayItemType() {
-        return "SWORD";
+    protected ItemType displayItemType() {
+        return ItemType.Sword;
     }
 
     @Override

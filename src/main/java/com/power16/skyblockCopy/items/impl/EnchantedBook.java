@@ -1,5 +1,6 @@
 package com.power16.skyblockCopy.items.impl;
 
+import com.power16.skyblockCopy.items.ItemType;
 import com.power16.skyblockCopy.items.Rarity;
 import com.power16.skyblockCopy.items.SkyblockItem;
 import org.bukkit.Material;
@@ -36,7 +37,7 @@ public class EnchantedBook extends SkyblockItem {
     }
 
     @Override
-    protected String displayItemType() {
-        return "BOOK";
+    protected ItemType displayItemType() {
+        return ItemType.Book;
     }
 }
