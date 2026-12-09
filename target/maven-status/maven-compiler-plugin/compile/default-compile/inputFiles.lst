@@ -11,13 +11,16 @@
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/enchants/SkyblockEnchant.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/enchants/impl/fire_aspect/FireAspect.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/enchants/impl/fire_aspect/FireAspectRunnable.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/enchants/impl/sharpness/Sharpness.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/enchants/impl/telekinesis/Telekinesis.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/ItemRegistry.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/ItemType.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/Rarity.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/SkyblockItem.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/abilities/Ability.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/abilities/AbilityCost.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/abilities/AbilityHooks.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/impl/AspectOfTheEnd.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/impl/DefaultItem.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/impl/EnchantedBook.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/items/impl/FlamingSword.java

@@ -6,13 +6,11 @@ import com.power16.skyblockCopy.commands.GodCommand;
 import com.power16.skyblockCopy.data.ProfileManager;
 import com.power16.skyblockCopy.enchants.EnchantManager;
 import com.power16.skyblockCopy.enchants.EnchantRegistry;
+import com.power16.skyblockCopy.enchants.impl.sharpness.Sharpness;
 import com.power16.skyblockCopy.items.ItemRegistry;
 import com.power16.skyblockCopy.enchants.impl.fire_aspect.FireAspect;
 import com.power16.skyblockCopy.enchants.impl.telekinesis.Telekinesis;
-import com.power16.skyblockCopy.items.impl.DefaultItem;
-import com.power16.skyblockCopy.items.impl.EnchantedBook;
-import com.power16.skyblockCopy.items.impl.FlamingSword;
-import com.power16.skyblockCopy.items.impl.MasterPickaxe;
+import com.power16.skyblockCopy.items.impl.*;
 import com.power16.skyblockCopy.listeners.AbilityListener;
 import com.power16.skyblockCopy.listeners.PlayerConnectionListener;
 import com.power16.skyblockCopy.players.StatsListener;
@@ -84,8 +82,7 @@ public final class SkyblockCopy extends JavaPlugin {
         new ActionbarTask().runTaskTimer(this, 0l, 20l);
         getServer().getPluginManager().registerEvents(new StatsListener(), this);
         new StatsTask().runTaskTimer(this, 0L, 20L);
-        for (Player player : Bukkit.getOnlinePlayers()) {
-        new SidebarTask(player, profileManager).runTaskTimer(this, 0L, 20L);}
+        new SidebarTask(profileManager).runTaskTimer(this, 0L, 20L);
     }
 
     @Override
@@ -130,11 +127,13 @@ public final class SkyblockCopy extends JavaPlugin {
         ItemRegistry.register(new FlamingSword());
         ItemRegistry.register(new MasterPickaxe());
         ItemRegistry.register(new EnchantedBook());
+        ItemRegistry.register(new AspectOfTheEnd());
     }
 
     public void registerEnchants() {
         EnchantRegistry.register(new Telekinesis());
         EnchantRegistry.register(new FireAspect());
+        EnchantRegistry.register(new Sharpness());
     }
 
 }

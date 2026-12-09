@@ -12,20 +12,44 @@ import org.bukkit.scoreboard.Team;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class SidebarTask extends BukkitRunnable {
 
     private static final int LINES = 13;
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("MM/dd/yy");
 
-    private final Player player;
     private final ProfileManager profileManager;
-    private final Scoreboard board;
+    private final Map<UUID, Scoreboard> boards = new HashMap<>();
 
-    public SidebarTask(Player player, ProfileManager profileManager) {
-        this.player = player;
+    public SidebarTask(ProfileManager profileManager) {
         this.profileManager = profileManager;
-        this.board = Bukkit.getScoreboardManager().getNewScoreboard();
+    }
+
+    @Override
+    public void run() {
+        boards.keySet().removeIf(uuid -> {
+            Player p = Bukkit.getPlayer(uuid);
+            return p == null || !p.isOnline();
+        });
+
+        String date = LocalDate.now().format(DATE_FORMAT);
+
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            Scoreboard board = boards.computeIfAbsent(player.getUniqueId(), uuid -> createBoard());
+
+            if (player.getScoreboard() != board) {
+                player.setScoreboard(board);
+            }
+
+            update(player, board, date);
+        }
+    }
+
+    private Scoreboard createBoard() {
+        Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
 
         Objective objective = board.registerNewObjective(
                 "sidebar", "dummy",
@@ -38,48 +62,42 @@ public class SidebarTask extends BukkitRunnable {
             objective.getScore(entry).setScore(LINES - i); // line 0 is at the top
         }
 
-        player.setScoreboard(board);
+        return board;
     }
 
-    @Override
-    public void run() {
-        if (!player.isOnline()) {
-            cancel();
-            return;
-        }
-
-        String date = LocalDate.now().format(DATE_FORMAT);
-
+    private void update(Player player, Scoreboard board, String date) {
         long ticks = player.getWorld().getTime();
         long hour = (ticks / 1000 + 6) % 24;
-        long minute = (ticks % 1000) * 60 / 1000 / 10 * 10; // 10-minute steps
+        long minute = (ticks % 1000) * 60 / 1000 / 10 * 10;
         String time = String.format("%d:%02d%s",
                 hour % 12 == 0 ? 12 : hour % 12, minute, hour < 12 ? "am" : "pm");
 
-        setLine(0, "&7" + date + " &8m1A");
-        setLine(1, "");
-        setLine(2, "&f Early Spring 1st");
-        setLine(3, "&7 " + time);
-        setLine(4, "&7 ⏣ &aYour Island");
-        setLine(5, "");
-        setLine(6, "&fPurse: &6" + formatValue("coins"));
-        setLine(7, "&fBits: &b" + formatValue("bits"));
-        setLine(8, "");
-        setLine(9, "&fObjective");
-        setLine(10, "&eBreak a log");
-        setLine(11, "");
-        setLine(12, "&ewww.yourserver.net");
+        UUID uuid = player.getUniqueId();
+
+        setLine(board, 0, "&7" + date + " &8m1A");
+        setLine(board, 1, "");
+        setLine(board, 2, "&f Early Spring 1st");
+        setLine(board, 3, "&7 " + time);
+        setLine(board, 4, "&7 ⏣ &aYour Island");
+        setLine(board, 5, "");
+        setLine(board, 6, "&fPurse: &6" + formatValue(uuid, "coins"));
+        setLine(board, 7, "&fBits: &b" + formatValue(uuid, "bits"));
+        setLine(board, 8, "");
+        setLine(board, 9, "&fObjective");
+        setLine(board, 10, "&eBreak a log");
+        setLine(board, 11, "");
+        setLine(board, 12, "&ewww.yourserver.net");
     }
 
-    private String formatValue(String key) {
-        Object value = profileManager.getPlayerDataValue(player.getUniqueId(), key);
+    private String formatValue(UUID uuid, String key) {
+        Object value = profileManager.getPlayerDataValue(uuid, key);
 
         double amount = value instanceof Number number ? number.doubleValue() : 0;
 
         return String.format("%,.0f", amount);
     }
 
-    private void setLine(int line, String text) {
+    private void setLine(Scoreboard board, int line, String text) {
         Team team = board.getTeam("line" + line);
         if (team != null) {
             team.setPrefix(ChatColor.translateAlternateColorCodes('&', text));

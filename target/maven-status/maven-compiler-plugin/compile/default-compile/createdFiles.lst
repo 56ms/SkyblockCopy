@@ -29,6 +29,7 @@ com/power16/skyblockCopy/players/StatsManager$PlayerStats.class
 com/power16/skyblockCopy/commands/GodCommand.class
 com/power16/skyblockCopy/enchants/SkyblockEnchant.class
 com/power16/skyblockCopy/utils/SharedMethods.class
+com/power16/skyblockCopy/items/ItemType.class
 com/power16/skyblockCopy/data/PlayerProfile.class
 com/power16/skyblockCopy/items/abilities/AbilityCost$Mana.class
 com/power16/skyblockCopy/commands/GetItemCommand.class
@@ -36,7 +37,9 @@ com/power16/skyblockCopy/items/impl/DefaultItem.class
 com/power16/skyblockCopy/items/SkyblockItem.class
 com/power16/skyblockCopy/enchants/impl/fire_aspect/FireAspect.class
 com/power16/skyblockCopy/enchants/impl/telekinesis/Telekinesis.class
+com/power16/skyblockCopy/items/impl/AspectOfTheEnd.class
 com/power16/skyblockCopy/commands/GamemodeCommand.class
+com/power16/skyblockCopy/enchants/impl/sharpness/Sharpness.class
 com/power16/skyblockCopy/enchants/impl/fire_aspect/FireAspectRunnable.class
 com/power16/skyblockCopy/enchants/AppliedEnchant.class
 com/power16/skyblockCopy/items/Rarity.class
