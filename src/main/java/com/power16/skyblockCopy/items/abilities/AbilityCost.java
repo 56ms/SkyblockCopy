@@ -1,5 +1,6 @@
 package com.power16.skyblockCopy.items.abilities;
 
+import com.power16.skyblockCopy.players.StatsManager;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
@@ -11,12 +12,12 @@ public interface AbilityCost {
     record Mana(int amount) implements AbilityCost {
         @Override
         public boolean canAfford(Player player) {
-            return true;
+            return StatsManager.getMana(player) >= amount;
         }
 
         @Override
         public void deduct(Player player) {
-
+            StatsManager.removeMana(player, amount);
         }
 
         @Override

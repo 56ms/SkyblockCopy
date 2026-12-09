@@ -27,5 +27,11 @@
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/listeners/PlayerConnectionListener.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/listeners/PlayerDamageListener.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/menus/ItemListMenu.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/players/Stat.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/players/StatsListener.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/players/StatsManager.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/tasks/ActionbarTask.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/tasks/SidebarTask.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/tasks/StatsTask.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/utils/SharedConfig.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/utils/SharedMethods.java

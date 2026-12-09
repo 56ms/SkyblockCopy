@@ -1,15 +1,20 @@
 com/power16/skyblockCopy/listeners/PlayerConnectionListener.class
 com/power16/skyblockCopy/items/abilities/Ability.class
+com/power16/skyblockCopy/players/Stat.class
 com/power16/skyblockCopy/SkyblockCopy.class
 com/power16/skyblockCopy/items/impl/MasterPickaxe.class
 com/power16/skyblockCopy/enchants/EnchantRegistry.class
 com/power16/skyblockCopy/items/ItemRegistry.class
+com/power16/skyblockCopy/players/StatsManager.class
 com/power16/skyblockCopy/commands/EnchantCommand.class
 com/power16/skyblockCopy/items/impl/EnchantedBook.class
 com/power16/skyblockCopy/listeners/PlayerDamageListener.class
 com/power16/skyblockCopy/items/abilities/Ability$Trigger.class
 com/power16/skyblockCopy/menus/ItemListMenu.class
+com/power16/skyblockCopy/tasks/ActionbarTask.class
 com/power16/skyblockCopy/listeners/AbilityListener.class
+com/power16/skyblockCopy/players/StatsListener.class
+com/power16/skyblockCopy/tasks/StatsTask.class
 com/power16/skyblockCopy/items/abilities/AbilityCost$Experience.class
 com/power16/skyblockCopy/listeners/AbilityListener$LastHit.class
 com/power16/skyblockCopy/enchants/EnchantManager.class
@@ -20,6 +25,7 @@ com/power16/skyblockCopy/listeners/ItemListMenuListener.class
 com/power16/skyblockCopy/data/ProfileManager.class
 com/power16/skyblockCopy/items/impl/FlamingSword.class
 com/power16/skyblockCopy/items/abilities/AbilityCost$Health.class
+com/power16/skyblockCopy/players/StatsManager$PlayerStats.class
 com/power16/skyblockCopy/commands/GodCommand.class
 com/power16/skyblockCopy/enchants/SkyblockEnchant.class
 com/power16/skyblockCopy/utils/SharedMethods.class
@@ -34,3 +40,4 @@ com/power16/skyblockCopy/commands/GamemodeCommand.class
 com/power16/skyblockCopy/enchants/impl/fire_aspect/FireAspectRunnable.class
 com/power16/skyblockCopy/enchants/AppliedEnchant.class
 com/power16/skyblockCopy/items/Rarity.class
+com/power16/skyblockCopy/tasks/SidebarTask.class

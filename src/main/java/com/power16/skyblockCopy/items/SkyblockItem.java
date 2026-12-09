@@ -6,6 +6,7 @@ import com.power16.skyblockCopy.items.abilities.AbilityHooks;
 import com.power16.skyblockCopy.enchants.AppliedEnchant;
 import com.power16.skyblockCopy.enchants.EnchantManager;
 import com.power16.skyblockCopy.items.abilities.Ability;
+import com.power16.skyblockCopy.players.Stat;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -18,6 +19,7 @@ import org.bukkit.persistence.PersistentDataType;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public abstract class SkyblockItem implements AbilityHooks {
 
@@ -34,9 +36,7 @@ public abstract class SkyblockItem implements AbilityHooks {
     protected abstract String displayItemType();  // e.g. "SWORD"
     protected Ability[] abilities() { return new Ability[]{}; }
     protected AppliedEnchant[] enchants() { return new AppliedEnchant[]{}; }
-    protected HashMap<String, Integer> baseStats() {
-        return new HashMap<>(){};
-    }
+    protected Map<Stat, Integer> baseStats() { return Map.of(); }
     protected void editMeta(ItemMeta meta) {}
 
     protected EquipmentSlot equipmentSlot() {return EquipmentSlot.HAND;}
@@ -81,6 +81,16 @@ public abstract class SkyblockItem implements AbilityHooks {
         meta.setDisplayName(rarity().getChatColor() + displayName());
 
         List<String> lines = new ArrayList<>();
+
+        Map<Stat, Integer> stats = baseStats();
+        boolean hasStats = false;
+        for (Stat stat : Stat.values()) {
+            Integer value = stats.get(stat);
+            if (value == null || value == 0) continue;
+            lines.add(stat.loreLine(value));
+            hasStats = true;
+        }
+        if (hasStats) lines.add("");
 
         addLore(lines, beforeLore());
         int enchantStart = lines.size();
@@ -135,7 +145,7 @@ public abstract class SkyblockItem implements AbilityHooks {
         lines.add("");
     }
 
-    public HashMap<String, Integer> getBaseStats() {return baseStats();}
+    public Map<Stat, Integer> getBaseStats() { return baseStats(); }
 
     public EquipmentSlot getEquipmentSlot() {return equipmentSlot();}
 }

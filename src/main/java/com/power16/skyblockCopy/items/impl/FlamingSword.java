@@ -4,7 +4,10 @@ import com.power16.skyblockCopy.enchants.AppliedEnchant;
 import com.power16.skyblockCopy.items.Rarity;
 import com.power16.skyblockCopy.items.SkyblockItem;
 import com.power16.skyblockCopy.enchants.impl.fire_aspect.FireAspect;
+import com.power16.skyblockCopy.players.Stat;
 import org.bukkit.Material;
+
+import java.util.Map;
 
 public class FlamingSword extends SkyblockItem {
     @Override
@@ -21,6 +24,9 @@ public class FlamingSword extends SkyblockItem {
     protected Material baseItem() {
         return Material.GOLDEN_SWORD;
     }
+
+    @Override
+    protected Map<Stat, Integer> baseStats() { return Map.of(Stat.DAMAGE, 67, Stat.DEFENSE, 12); }
 
     @Override
     protected String beforeLore() {
