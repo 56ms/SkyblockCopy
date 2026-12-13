@@ -9,20 +9,52 @@ import java.util.List;
 public class SharedMethods {
 
     public List<String> wrap(String text) {
-        Integer maxLength = SkyblockCopy.getInstance().getSharedConfig().getMaxLoreLineSize();
+        int maxLength = SkyblockCopy.getInstance().getSharedConfig().getMaxLoreLineSize();
+        String defaultColor = ChatColor.GRAY.toString();
+        text = text.replace(ChatColor.RESET.toString(), defaultColor);
+
         List<String> lines = new ArrayList<>();
-        StringBuilder line = new StringBuilder();
+        String color = defaultColor;
+        StringBuilder line = new StringBuilder(color);
+        int length = 0;
 
         for (String word : text.split(" ")) {
-            if (line.length() > 0 && line.length() + 1 + word.length() > maxLength) {
-                lines.add(ChatColor.GRAY + line.toString());
-                line = new StringBuilder();
+            int wordLength = ChatColor.stripColor(word).length();
+
+            if (length > 0 && length + 1 + wordLength > maxLength) {
+                lines.add(line.toString());
+                line = new StringBuilder(color);
+                length = 0;
             }
-            if (line.length() > 0) line.append(' ');
-            line.append(ChatColor.GRAY +word);
+            if (length > 0) {
+                line.append(' ');
+                length++;
+            }
+            line.append(word);
+            length += wordLength;
+            color = ChatColor.getLastColors(color + word);
         }
-        if (line.length() > 0) lines.add(ChatColor.GRAY +line.toString());
+
+        if (length > 0) lines.add(line.toString());
         return lines;
+    }
+
+    public String formatCompact(double value, boolean roundUp) {
+        if (value < 1000) {
+            long whole = roundUp ? (long) Math.ceil(value) : (long) Math.floor(value);
+            return String.valueOf(whole);
+        }
+
+        String[] suffixes = {"", "k", "M", "B", "T", "Q"};
+        int index = 0;
+        while (value >= 1000 && index < suffixes.length - 1) {
+            value /= 1000;
+            index++;
+        }
+
+        double cut = Math.floor(value * 10) / 10;
+        String text = cut == Math.floor(cut) ? String.valueOf((long) cut) : String.valueOf(cut);
+        return text + suffixes[index];
     }
 
     public String toRoman(int number) {
