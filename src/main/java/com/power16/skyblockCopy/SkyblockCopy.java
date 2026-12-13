@@ -1,5 +1,8 @@
 package com.power16.skyblockCopy;
 
+
+// Hours Wasted on this stupid project: 19
+
 import com.power16.skyblockCopy.commands.EnchantCommand;
 import com.power16.skyblockCopy.commands.GamemodeCommand;
 import com.power16.skyblockCopy.commands.GodCommand;
@@ -41,6 +44,7 @@ public final class SkyblockCopy extends JavaPlugin {
     private EnchantManager enchantManager;
     private MobHealth mobHealth;
     private DamageIndicator damageIndicator;
+
 
     @Override
     public void onEnable() {
