@@ -39,6 +39,24 @@ public class SharedMethods {
         return lines;
     }
 
+    public String formatCompact(double value, boolean roundUp) {
+        if (value < 1000) {
+            long whole = roundUp ? (long) Math.ceil(value) : (long) Math.floor(value);
+            return String.valueOf(whole);
+        }
+
+        String[] suffixes = {"", "k", "M", "B", "T", "Q"};
+        int index = 0;
+        while (value >= 1000 && index < suffixes.length - 1) {
+            value /= 1000;
+            index++;
+        }
+
+        double cut = Math.floor(value * 10) / 10;
+        String text = cut == Math.floor(cut) ? String.valueOf((long) cut) : String.valueOf(cut);
+        return text + suffixes[index];
+    }
+
     public String toRoman(int number) {
         int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
         String[] numerals = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};

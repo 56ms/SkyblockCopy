@@ -1,6 +1,7 @@
 package com.power16.skyblockCopy.players;
 
 import com.power16.skyblockCopy.SkyblockCopy;
+import com.power16.skyblockCopy.mobs.DamageIndicator;
 import org.bukkit.Bukkit;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -13,6 +14,7 @@ import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.metadata.FixedMetadataValue;
 
 import java.util.Set;
 
@@ -47,6 +49,8 @@ public class StatsListener implements Listener {
         boolean[] crit = new boolean[1];
         double damage = StatsManager.rollDamage(StatsManager.calculate(player), crit);
         event.setDamage(damage);
+        event.getEntity().setMetadata(DamageIndicator.CRIT_META,
+                new FixedMetadataValue(SkyblockCopy.getInstance(), crit[0]));
 
         if (crit[0]) {
             event.getEntity().getWorld().spawnParticle(Particle.CRIT,
