@@ -1,12 +1,14 @@
 package com.power16.skyblockCopy.mobs.custom.impl;
 
 import com.power16.skyblockCopy.mobs.custom.CustomMob;
+import com.power16.skyblockCopy.mobs.custom.MobDrop;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
-public class CryptGhoul extends CustomMob {
+import java.util.List;
 
+public class CryptGhoul extends CustomMob {
     @Override
     protected String mobID() {
         return "crypt_ghoul";
@@ -30,6 +32,15 @@ public class CryptGhoul extends CustomMob {
     @Override
     protected double damage() {
         return 60;
+    }
+
+    @Override
+    protected List<MobDrop> drops() {
+        return List.of(
+                MobDrop.of(Material.ROTTEN_FLESH, 1.0, 1, 3),
+                MobDrop.of(Material.BONE, 0.5, 1, 2),
+                MobDrop.of(Material.IRON_INGOT, 0.1, 1, 1)
+        );
     }
 
     @Override

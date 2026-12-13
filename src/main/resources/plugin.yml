@@ -3,6 +3,10 @@ version: '1.0-SNAPSHOT'
 main: com.power16.skyblockCopy.SkyblockCopy
 api-version: '1.21'
 commands:
+  summon:
+    description: Summon any mob or custom mob
+    usage: /summon <mob> [x y z] [health:<amount>] [damage:<amount>] [name...]
+    permission: PowerSkyblock.commands.summon
   getitem:
     usage: /<command> [item]
     permission: PowerSkyblock.commands.itemcommand
@@ -56,6 +60,7 @@ permissions:
       - PowerSkyblock.commands.gamemode.*
       - PowerSkyblock.commands.itemcommand
       - PowerSkyblock.commands.enchant
+      - PowerSkyblock.commands.summon
 
   PowerSkyblock.commands.god:
     default: op
@@ -85,4 +90,8 @@ permissions:
 
   PowerSkyblock.commands.enchant:
     description: Gives user access to enchant items.
+    default: op
+
+  PowerSkyblock.commands.summon:
+    description: Allows user access to custom /summon command.
     default: op

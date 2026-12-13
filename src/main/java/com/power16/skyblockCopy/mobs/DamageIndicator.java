@@ -11,9 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-
 public class DamageIndicator {
-
     public static final String CRIT_META = "skyblockcopy:last_crit";
 
     private static final long LIFETIME_TICKS = 30;

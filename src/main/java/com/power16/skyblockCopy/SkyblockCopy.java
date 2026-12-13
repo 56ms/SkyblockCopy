@@ -97,7 +97,6 @@ public final class SkyblockCopy extends JavaPlugin {
             getLogger().warning("Command 'summon' is missing from plugin.yml; /summon is disabled.");
         }
         mobHealth.start();
-        // Mobs that were already loaded (e.g. after /reload) get health and a name bar too.
         for (org.bukkit.World world : getServer().getWorlds()) {
             for (LivingEntity living : world.getLivingEntities()) mobHealth.attach(living);
         }

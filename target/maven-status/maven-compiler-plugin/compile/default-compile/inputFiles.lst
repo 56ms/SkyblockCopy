@@ -3,6 +3,7 @@
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/commands/GamemodeCommand.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/commands/GetItemCommand.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/commands/GodCommand.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/commands/SummonCommand.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/data/PlayerProfile.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/data/ProfileManager.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/enchants/AppliedEnchant.java
@@ -30,6 +31,13 @@
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/listeners/PlayerConnectionListener.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/listeners/PlayerDamageListener.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/menus/ItemListMenu.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/mobs/DamageIndicator.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/mobs/MobHealth.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/mobs/MobHealthListener.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/mobs/custom/CustomMob.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/mobs/custom/CustomMobRegistry.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/mobs/custom/MobDrop.java
+/home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/mobs/custom/impl/CryptGhoul.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/players/Stat.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/players/StatsListener.java
 /home/power16/Desktop/SkyblockCopy/src/main/java/com/power16/skyblockCopy/players/StatsManager.java

@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class SummonCommand implements CommandExecutor, TabCompleter {
-
     private static final String PERMISSION = "PowerSkyblock.commands.summon";
     private static final String USAGE = "Usage: /summon <mob> [x y z] [health:<amount>] [damage:<amount>] [name...]";
 
@@ -58,7 +57,6 @@ public class SummonCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        // Optional coordinates: three numbers (or ~ offsets) right after the mob.
         Location location = player.getLocation();
         int next = 1;
         if (args.length >= 4) {
@@ -71,7 +69,6 @@ public class SummonCommand implements CommandExecutor, TabCompleter {
             }
         }
 
-        // Remaining words: health:<amount> options and the name.
         Double health = null;
         Double damage = null;
         List<String> nameWords = new ArrayList<>();

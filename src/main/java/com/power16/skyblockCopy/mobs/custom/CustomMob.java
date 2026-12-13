@@ -11,20 +11,22 @@ import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+
+import java.util.List;
 
 public abstract class CustomMob {
-
     protected abstract String mobID();
 
     protected abstract String displayName();
 
     protected abstract EntityType baseType();
 
-
-    // 0 means default minecraft mob max health
     protected double maxHealth() { return 0; }
 
     protected double damage() { return 0; }
+
+    protected List<MobDrop> drops() { return List.of(); }
 
     protected ItemStack helmet() { return null; }
     protected ItemStack chestplate() { return null; }
@@ -37,6 +39,8 @@ public abstract class CustomMob {
 
     public String getMobID() { return mobID(); }
 
+    public List<MobDrop> getDrops() { return drops(); }
+
     public String getDisplayName() { return displayName(); }
 
     public EntityType getBaseType() { return baseType(); }
@@ -44,7 +48,6 @@ public abstract class CustomMob {
     public LivingEntity spawn(Location location) {
         return spawn(location, null, null);
     }
-
 
     public LivingEntity spawn(Location location, String nameOverride, Double healthOverride) {
         return spawn(location, nameOverride, healthOverride, null);
@@ -62,7 +65,7 @@ public abstract class CustomMob {
             if (!(entity instanceof LivingEntity living)) return;
 
             living.setCustomName(name);
-            living.setCustomNameVisible(false); // the name bar armor stand shows it
+            living.setCustomNameVisible(false);
 
             EntityEquipment equipment = living.getEquipment();
             if (equipment != null) {
@@ -73,6 +76,8 @@ public abstract class CustomMob {
                 equip(equipment, EquipmentSlot.HAND, mainHand());
                 equip(equipment, EquipmentSlot.OFF_HAND, offHand());
             }
+
+            living.getPersistentDataContainer().set(CustomMobRegistry.idKey(), PersistentDataType.STRING, mobID());
 
             setup(living);
 
@@ -90,7 +95,15 @@ public abstract class CustomMob {
     private static void equip(EntityEquipment equipment, EquipmentSlot slot, ItemStack item) {
         if (item == null) return;
         equipment.setItem(slot, item);
-        equipment.setDropChance(slot, 0f); // gear does not drop
+        switch (slot) {
+            case HEAD -> equipment.setHelmetDropChance(0f);
+            case CHEST -> equipment.setChestplateDropChance(0f);
+            case LEGS -> equipment.setLeggingsDropChance(0f);
+            case FEET -> equipment.setBootsDropChance(0f);
+            case HAND -> equipment.setItemInMainHandDropChance(0f);
+            case OFF_HAND -> equipment.setItemInOffHandDropChance(0f);
+            default -> {}
+        }
     }
 
     protected static ItemStack gear(Material material) {

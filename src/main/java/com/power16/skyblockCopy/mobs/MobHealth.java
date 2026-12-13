@@ -22,7 +22,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class MobHealth {
-
     private static final double NAME_OFFSET = 0.0;
 
     private static final long TEXT_REFRESH_TICKS = 20;
@@ -55,8 +54,6 @@ public class MobHealth {
         this.damageKey = new NamespacedKey(plugin, "mob_damage");
     }
 
-    // ------------------------------------------------------------------ lifecycle
-
     public void start() {
         if (task != null) return;
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);
@@ -79,12 +76,11 @@ public class MobHealth {
         return entity.getPersistentDataContainer().has(maxHealthKey, PersistentDataType.DOUBLE);
     }
 
-
     public void attach(LivingEntity entity) {
         if (!isTracked(entity)) return;
 
         init(entity);
-        entity.setCustomNameVisible(false); // the armor stand shows the name instead
+        entity.setCustomNameVisible(false);
         bars.putIfAbsent(entity.getUniqueId(), new Bar(entity));
     }
 
@@ -92,8 +88,6 @@ public class MobHealth {
         Bar bar = bars.remove(entity.getUniqueId());
         if (bar != null) removeStand(bar);
     }
-
-    // ------------------------------------------------------------------ health data
 
     public void init(LivingEntity entity) {
         if (!isTracked(entity) || isManaged(entity)) return;
@@ -145,8 +139,6 @@ public class MobHealth {
         setHealth(entity, Math.min(getMaxHealth(entity), getHealth(entity) + amount));
     }
 
-    // ------------------------------------------------------------------ attack damage
-
     public void setDamage(LivingEntity entity, double damage) {
         entity.getPersistentDataContainer().set(damageKey, PersistentDataType.DOUBLE, Math.max(0, damage));
     }
@@ -154,8 +146,6 @@ public class MobHealth {
     public double getDamage(LivingEntity entity) {
         return entity.getPersistentDataContainer().getOrDefault(damageKey, PersistentDataType.DOUBLE, -1.0);
     }
-
-    // ------------------------------------------------------------------ damage
 
     public double applyDamage(LivingEntity entity, double amount) {
         double remaining = Math.max(0, getHealth(entity) - Math.max(0, amount));
@@ -176,11 +166,14 @@ public class MobHealth {
         if (entity.isDead()) return;
 
         entity.getPersistentDataContainer().set(healthKey, PersistentDataType.DOUBLE, 0.0);
-        if (attacker != null) entity.setKiller(attacker);
+        if (attacker != null) {
+            try {
+                entity.setKiller(attacker);
+            } catch (NoSuchMethodError ignored) {
+            }
+        }
         entity.setHealth(0);
     }
-
-    // ------------------------------------------------------------------ name bar
 
     public String barText(LivingEntity entity) {
         double max = getMaxHealth(entity);
@@ -200,12 +193,10 @@ public class MobHealth {
         tickCount++;
         boolean refreshText = tickCount % TEXT_REFRESH_TICKS == 0;
 
-        // Iterate over a copy: spawning a stand fires events that other plugins may react to.
         for (Bar bar : new ArrayList<>(bars.values())) {
             LivingEntity mob = bar.mob;
 
             if (!mob.isValid()) {
-                // Dead, despawned or its chunk unloaded. A brand-new mob is not valid until it is added to the world.
                 if (bar.seenValid || ++bar.unseenTicks > MAX_UNSEEN_TICKS) {
                     removeStand(bar);
                     bars.remove(mob.getUniqueId());
@@ -240,11 +231,11 @@ public class MobHealth {
     private ArmorStand spawnStand(Location location, String text) {
         return location.getWorld().spawn(location, ArmorStand.class, stand -> {
             stand.setVisible(false);
-            stand.setMarker(true);        // no hitbox, so players hit the mob behind it
+            stand.setMarker(true);
             stand.setGravity(false);
             stand.setInvulnerable(true);
             stand.setSilent(true);
-            stand.setPersistent(false);   // never saved, recreated when the mob loads
+            stand.setPersistent(false);
             stand.setCustomName(text);
             stand.setCustomNameVisible(true);
         });
@@ -256,8 +247,6 @@ public class MobHealth {
             bar.stand = null;
         }
     }
-
-    // ------------------------------------------------------------------ helpers
 
     private void write(LivingEntity entity, double health, double max) {
         PersistentDataContainer data = entity.getPersistentDataContainer();

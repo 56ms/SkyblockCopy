@@ -1,6 +1,9 @@
 package com.power16.skyblockCopy.mobs;
 
 import com.power16.skyblockCopy.SkyblockCopy;
+import com.power16.skyblockCopy.mobs.custom.CustomMob;
+import com.power16.skyblockCopy.mobs.custom.CustomMobRegistry;
+import com.power16.skyblockCopy.mobs.custom.MobDrop;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -13,12 +16,13 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.MetadataValue;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Set;
 
 public class MobHealthListener implements Listener {
-
     private static final Set<EntityDamageEvent.DamageCause> BYPASS = Set.of(
             EntityDamageEvent.DamageCause.KILL,
             EntityDamageEvent.DamageCause.VOID,
@@ -41,7 +45,6 @@ public class MobHealthListener implements Listener {
         this.mobHealth = mobHealth;
         this.indicators = indicators;
     }
-
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onMobHitsPlayer(EntityDamageByEntityEvent event) {
@@ -86,7 +89,7 @@ public class MobHealthListener implements Listener {
         if (BYPASS.contains(event.getCause())) return;
 
         double damage = event.getDamage();
-        if (damage <= 0) return; // knockback-only hits, such as snowballs
+        if (damage <= 0) return;
 
         Player attacker = findPlayerAttacker(event);
         boolean crit = consumeCrit(victim, event);
@@ -94,13 +97,32 @@ public class MobHealthListener implements Listener {
 
         double remaining = mobHealth.applyDamage(victim, damage);
         if (remaining > 0) {
-            // Vanilla health stays untouched; the hit still plays knockback and the hurt animation.
             event.setDamage(0);
             return;
         }
 
-        event.setCancelled(true);
-        mobHealth.kill(victim, attacker);
+        for (EntityDamageEvent.DamageModifier modifier : EntityDamageEvent.DamageModifier.values()) {
+            if (modifier != EntityDamageEvent.DamageModifier.BASE && event.isApplicable(modifier)) {
+                event.setDamage(modifier, 0);
+            }
+        }
+        event.setDamage(EntityDamageEvent.DamageModifier.BASE, victim.getHealth() + 1);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onDrops(EntityDeathEvent event) {
+        String id = event.getEntity().getPersistentDataContainer()
+                .get(CustomMobRegistry.idKey(), PersistentDataType.STRING);
+        if (id == null) return;
+
+        CustomMob mob = CustomMobRegistry.get(id);
+        if (mob == null) return;
+
+        event.getDrops().clear();
+        for (MobDrop drop : mob.getDrops()) {
+            ItemStack stack = drop.roll();
+            if (stack != null) event.getDrops().add(stack);
+        }
     }
 
     private boolean consumeCrit(LivingEntity victim, EntityDamageEvent event) {
